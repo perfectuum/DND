@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доска автомузея легендарных машин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero py-5">
+        <div class="container">
+            <div class="hero-box text-center mx-auto">
+                <span class="badge hero-badge text-uppercase mb-3">DND</span>
+                <h1 class="display-5 fw-bold">Доска автомузея легендарных машин</h1>
+                <h2 class="fs-4">Интерактивная доска для планирования подготовки легендарных автомобилей к публикации на сайте: сбор информации, оформление карточек, проверка характеристик и подготовка материалов для виртуального автомузея.</h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-5">
+        <div class="container">
+            <section class="info shadow-sm">
+                <form id="task-form" class="task-form">
+                    <input type="hidden" id="task-id">
+                    <input type="text" id="task-title" placeholder="Новая задача" autocomplete="off" required>
+                    <select id="task-status" required>
+                        <option value="candidates">Кандидаты на выставку</option>
+                        <option value="research">Сбор информации</option>
+                        <option value="description">Подготовка описания</option>
+                        <option value="ready">Готово к публикации</option>
+                    </select>
+                    <button type="submit" id="submit-button">Добавить</button>
+                    <button type="button" id="cancel-edit" class="secondary-button" hidden>Отмена</button>
+                </form>
+
+                <div class="tools-panel">
+                    <label>
+                        Статус
+                        <select id="status-filter">
+                            <option value="all">Все задачи</option>
+                            <option value="candidates">Кандидаты на выставку</option>
+                            <option value="research">Сбор информации</option>
+                            <option value="description">Подготовка описания</option>
+                            <option value="ready">Готово к публикации</option>
+                        </select>
+                    </label>
+                    <label>
+                        Сортировка
+                        <select id="sort-order">
+                            <option value="new">Сначала новые</option>
+                            <option value="old">Сначала старые</option>
+                            <option value="title">По названию</option>
+                        </select>
+                    </label>
+                    <div id="task-counter" class="task-counter">Всего задач: 0</div>
+                </div>
+
+                <div id="notice" class="notice" role="status">Доска готова к работе.</div>
+            </section>
+
+            <section class="board" aria-label="Доска задач автомузея">
+                <article class="board-column" data-status="candidates">
+                    <header>
+                        <h3>Кандидаты на выставку</h3>
+                        <span class="column-counter" data-count="candidates">0</span>
+                    </header>
+                    <div class="task-list" data-status="candidates"></div>
+                </article>
+
+                <article class="board-column" data-status="research">
+                    <header>
+                        <h3>Сбор информации</h3>
+                        <span class="column-counter" data-count="research">0</span>
+                    </header>
+                    <div class="task-list" data-status="research"></div>
+                </article>
+
+                <article class="board-column" data-status="description">
+                    <header>
+                        <h3>Подготовка описания</h3>
+                        <span class="column-counter" data-count="description">0</span>
+                    </header>
+                    <div class="task-list" data-status="description"></div>
+                </article>
+
+                <article class="board-column" data-status="ready">
+                    <header>
+                        <h3>Готово к публикации</h3>
+                        <span class="column-counter" data-count="ready">0</span>
+                    </header>
+                    <div class="task-list" data-status="ready"></div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
